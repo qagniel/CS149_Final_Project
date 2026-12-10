@@ -10,6 +10,7 @@ FIELDS = ["date", "exercise", "muscle_group", "weight_lbs", "reps"]
 
 
 def load_workouts(path: str) -> list[dict]:
+    """Read every set from the workout file."""
     sets = []
     try:
         with open(path, "r", newline="") as file:
@@ -29,6 +30,7 @@ def load_workouts(path: str) -> list[dict]:
 
 
 def save_workouts(path: str, sets: list[dict]) -> None:
+    """write every set back to the workout CSV, header row first."""
     with open(path, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=FIELDS)
         writer.writeheader()
@@ -38,6 +40,7 @@ def save_workouts(path: str, sets: list[dict]) -> None:
 
 def add_set(sets: list[dict], date: str, exercise: str, muscle_group: str,
             weight_lbs: float, reps: int) -> list[dict]:
+    """Add one new set to the list of logged sets."""
     new_set = {
         "date": date,
         "exercise": exercise,
@@ -50,14 +53,17 @@ def add_set(sets: list[dict], date: str, exercise: str, muscle_group: str,
 
 
 def is_valid_set(weight_lbs: float, reps: int) -> bool:
+    """Check that a set's numbers are possible before it is logged."""
     return weight_lbs >= 0 and reps >= 1
 
 
 def set_volume(one_set: dict) -> float:
+    """Calc the volume of one set (weight times reps)."""
     return one_set["weight_lbs"] * one_set["reps"]
 
 
 def estimate_one_rep_max(weight_lbs: float, reps: int) -> float:
+    """Estimate a one-rep max with the "Epley" formula."""
     if reps <= 0:
         return 0.0
     if reps == 1:
@@ -67,6 +73,7 @@ def estimate_one_rep_max(weight_lbs: float, reps: int) -> float:
 
 
 def personal_records(sets: list[dict]) -> dict[str, float]:
+    """Find the best estimated one-rep max for each exercise."""
     records = {}
     for one_set in sets:
         name = one_set["exercise"]
@@ -77,6 +84,7 @@ def personal_records(sets: list[dict]) -> dict[str, float]:
 
 
 def volume_by_muscle_group(sets: list[dict]) -> dict[str, float]:
+    """Add up the total volume (weight times reps) for each muscle group."""
     totals = {}
     for one_set in sets:
         group = one_set["muscle_group"]
@@ -87,6 +95,7 @@ def volume_by_muscle_group(sets: list[dict]) -> dict[str, float]:
 
 
 def sets_in_range(sets: list[dict], start: str, end: str) -> list[dict]:
+    """Keep only the sets whose date falls between start and end you set"""
     result = []
     for one_set in sets:
         if start <= one_set["date"] <= end:
@@ -99,6 +108,7 @@ def get_date(one_set: dict) -> str:
 
 
 def history_by_exercise(sets: list[dict]) -> dict[str, list[dict]]:
+    """Group sets by exercise to show progress over time."""
     history = {}
     for one_set in sets:
         name = one_set["exercise"]
