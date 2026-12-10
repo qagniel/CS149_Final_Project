@@ -5,10 +5,17 @@ All of the logic lives in workouts.py. This file only talks to the user.
 
 import datetime
 
-from workouts import (load_workouts, save_workouts, add_set, is_valid_set,
-                      estimate_one_rep_max, personal_records,
-                      volume_by_muscle_group, sets_in_range,
-                      history_by_exercise)
+from workouts import (
+    add_set,
+    estimate_one_rep_max,
+    history_by_exercise,
+    is_valid_set,
+    load_workouts,
+    personal_records,
+    save_workouts,
+    sets_in_range,
+    volume_by_muscle_group,
+)
 
 FILE_NAME = "workouts.csv"
 

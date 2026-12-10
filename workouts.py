@@ -1,4 +1,5 @@
-"""
+"""Logic functions for the gym tracker.
+
 A "set" is one dictionary, for example:
     {"date": "2026-11-09", "exercise": "Bench Press",
      "muscle_group": "chest", "weight_lbs": 185.0, "reps": 8}
@@ -30,7 +31,7 @@ def load_workouts(path: str) -> list[dict]:
 
 
 def save_workouts(path: str, sets: list[dict]) -> None:
-    """write every set back to the workout CSV, header row first."""
+    """Write every set back to the workout CSV, header row first."""
     with open(path, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=FIELDS)
         writer.writeheader()
@@ -95,7 +96,7 @@ def volume_by_muscle_group(sets: list[dict]) -> dict[str, float]:
 
 
 def sets_in_range(sets: list[dict], start: str, end: str) -> list[dict]:
-    """Keep only the sets whose date falls between start and end you set"""
+    """Keep only the sets whose date falls between start and end."""
     result = []
     for one_set in sets:
         if start <= one_set["date"] <= end:
@@ -104,6 +105,7 @@ def sets_in_range(sets: list[dict], start: str, end: str) -> list[dict]:
 
 
 def get_date(one_set: dict) -> str:
+    """Return the date of one set, used to sort sets by date."""
     return one_set["date"]
 
 
